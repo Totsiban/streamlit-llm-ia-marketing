@@ -91,9 +91,18 @@ INSTANTANE = Path(__file__).parent / "data/projets_instantane.csv"
 
 
 def charger_fichiers():
-    """(fichiers, erreurs, date de l'instantané ou None si lu en direct sur le disque)."""
+    """(fichiers, erreurs, date de l'instantané ou None si tout est lu en direct sur le disque).
+
+    Un projet dont le dossier est absent (autre ordinateur, Streamlit Cloud) est complété par l'instantané.
+    """
     fichiers, erreurs = scanner()
-    if fichiers.empty and INSTANTANE.exists():
-        fichiers = pd.read_csv(INSTANTANE, parse_dates=["Modifié le"])
-        return fichiers, [], fichiers["Modifié le"].max()  # dernier fichier touché = date de l'instantané
-    return fichiers, erreurs, None
+    if not INSTANTANE.exists():
+        return fichiers, erreurs, None
+    instantane = pd.read_csv(INSTANTANE, parse_dates=["Modifié le"])
+    lus = set(fichiers["Projet"]) if not fichiers.empty else set()
+    manquants = set(instantane["Projet"]) - lus
+    if not manquants:
+        return fichiers, erreurs, None
+    fichiers = pd.concat([fichiers, instantane[instantane["Projet"].isin(manquants)]], ignore_index=True)
+    erreurs = [e for e in erreurs if e.split(" : ")[0] not in manquants]
+    return fichiers, erreurs, instantane["Modifié le"].max()  # dernier fichier touché = date de l'instantané

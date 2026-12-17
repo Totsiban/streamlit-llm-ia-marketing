@@ -10,7 +10,7 @@ from infos import IMAGES as CAPTURES, LIENS, PROJETS
 
 fichiers, erreurs, date_instantane = charger_fichiers()
 if date_instantane:
-    st.info(f"Version en ligne : les chiffres de mes dossiers sont figés au {date_instantane:%d/%m/%Y}.", icon="🧊")
+    st.info(f"Hors de mon ordinateur, les chiffres de mes dossiers sont ceux du {date_instantane:%d/%m/%Y}.", icon="🧊")
 infos = pd.DataFrame([(n, c, cadre) for n, c, cadre, *_ in PROJETS], columns=["Projet", "Catégorie", "Cadre"])
 
 # --- Barre latérale : filtres ---
