@@ -2,8 +2,6 @@
 
 **Module : LLM et IA au service du marketing** · Efrei Paris · Bachelor Data Marketing & IA
 
-🔗 **Application en ligne / Deployed app :** LIEN_APP
-
 📦 **Code :** https://github.com/Totsiban/streamlit-llm-ia-marketing
 
 ---
