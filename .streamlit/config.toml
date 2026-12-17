@@ -1,0 +1,18 @@
+# Thème ICY : fond nuit, accent glacier, mêmes polices que le portfolio Atlanta.
+[theme]
+base = "dark"
+primaryColor = "#6FE3F7"
+backgroundColor = "#080B0E"
+secondaryBackgroundColor = "#10161B"
+textColor = "#EAF2F5"
+borderColor = "#1E2A31"
+linkColor = "#6FE3F7"
+baseRadius = "10px"
+font = "Albert Sans:https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Imbue:https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400;10..100,500&display=swap, serif"
+headingFontWeights = 500
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+chartCategoricalColors = ["#6FE3F7", "#2F9FC4", "#B8F1FB", "#7A8CFF", "#F2C46D", "#4FD1A5", "#E88AA8", "#8A9BA6"]
+
+[theme.sidebar]
+backgroundColor = "#0C1115"
